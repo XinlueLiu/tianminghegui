@@ -1,0 +1,224 @@
+﻿# TianMingHeGui (天命何归) mod - Step 4: reusable effects ("functions").
+#
+# A scripted effect is a named block of effects. Events call it with
+#   tmhg_leave_qing_effect = yes
+# and the game pastes the block in at that point. Write once, call many times.
+# All of these run in country scope (ROOT = China).
+
+# ---------------------------------------------------------------------------
+# Bookkeeping shared by every non-Qing path (Republic and all Han dynasties).
+# These variables talk to the base game's China content so it doesn't break.
+# ---------------------------------------------------------------------------
+tmhg_leave_qing_effect = {
+	# Our own marker, so later steps (names, flags, events) know we left the Qing.
+	set_variable = tmhg_restored
+
+	# The base game's 脆弱的统一 journal entry needs a won Boxer Rebellion for its
+	# good ending. The Boxers only rise against a Manchu-led Qing, so we mark it done.
+	set_variable = won_boxer_rebellion
+
+	# Tells the base game the Qing have already fallen, so it doesn't fire
+	# 清朝的覆灭 (boxer_rebellion_events.4) when the monarchy is gone.
+	set_variable = china_han_empire
+}
+
+# ---------------------------------------------------------------------------
+# Han dynasties: Han is the ONLY primary culture.
+# (The Republic also calls this first, then adds more cultures below.)
+# Qing China starts with BOTH manchu and han as primary cultures
+# (see game/common/country_definitions/00_countries.txt), so we drop Manchu.
+# ---------------------------------------------------------------------------
+tmhg_han_culture_effect = {
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:han } }
+		add_primary_culture = cu:han
+	}
+	remove_primary_culture = cu:manchu
+}
+
+# ---------------------------------------------------------------------------
+# Republic of China only: 五族共和 without Manchu.
+# Han stays primary (via tmhg_han_culture_effect, which also removes
+# Manchu so the Boxer Rebellion can't fire), then Mongol, Hui and Tibetan
+# are added as primary cultures.
+# The base game has no Hui culture; historically 回 in 五族共和 referred to the
+# Muslim peoples of 回部 (Xinjiang), so we use the Uyghur culture (cu:uighur).
+# ---------------------------------------------------------------------------
+tmhg_roc_culture_effect = {
+	tmhg_han_culture_effect = yes     # scripted effects can call each other
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:mongol } }
+		add_primary_culture = cu:mongol
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:uighur } }
+		add_primary_culture = cu:uighur
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:tibetan } }
+		add_primary_culture = cu:tibetan
+	}
+}
+
+# ===========================================================================
+# Step 5: LAWS
+# activate_law = law_type:<key> switches a law instantly (no enactment process).
+# Law keys come from game/common/laws/*.txt. Laws in the same group replace each
+# other, e.g. activating law_tenant_farmers removes law_serfdom (land reform group).
+# Qing starts with: monarchy, autocracy, serfdom, land-based taxation, appointed
+# bureaucrats, subjecthood, traditionalism, censorship, closed borders, canton
+# system, freedom of conscience (game/common/history/countries/chi - china.txt).
+# ===========================================================================
+
+# Han dynasties (all except Tang): keep the monarchy and autocracy, end serfdom,
+# and make the state Han-first. National Supremacy gives cultures that share
+# heritage with Han a big acceptance bonus and the others a penalty.
+tmhg_dynasty_laws_effect = {
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_national_supremacy
+	tmhg_unique_laws_effect = yes   # each dynasty's signature laws, below
+}
+
+# Tang: same as the other dynasties, but historically more open, so it gets the
+# most tolerant citizenship law. (Multicultural normally needs a technology; we
+# assume activate_law skips that check, as the history files do. Verify in test.)
+tmhg_tang_laws_effect = {
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_multicultural
+	activate_law = law_type:law_free_trade   # 自由贸易: 唐代市舶使、丝路万国来朝
+	tmhg_unique_laws_effect = yes   # each dynasty's signature laws, below
+}
+
+# Republic of China: presidential republic with limited (census) voting.
+# Freedom of conscience is already Qing's law, so nothing to do there.
+tmhg_roc_laws_effect = {
+	activate_law = law_type:law_presidential_republic
+	activate_law = law_type:law_census_voting
+	activate_law = law_type:law_tenant_farmers
+	activate_law = law_type:law_cultural_exclusion   # placeholder, revisit in Step 8
+	activate_law = law_type:law_interventionism      # 经济干预 (replaces traditionalism; needs serfdom gone, done above)
+	activate_law = law_type:law_protectionism        # 贸易保护 (canton system needs traditionalism, so trade must change too)
+	activate_law = law_type:law_national_guard       # 国民警卫队
+	activate_law = law_type:law_dedicated_police     # 专职警察部队
+	activate_law = law_type:law_right_of_assembly    # 集会权: 《临时约法》
+	activate_law = law_type:law_public_schools       # 公立学校: 新式学堂
+	activate_law = law_type:law_professional_army    # 职业军队: 北洋新军
+	activate_law = law_type:law_migration_controls   # 移民控制: 打开国门
+
+	# The base 脆弱的统一 journal entry checks every week whether China dropped the
+	# monarchy, and if so takes away 1 unity. We abolished it on day one by choice,
+	# so pre-set its marker. We also tick its "abolished the monarchy" goal, which
+	# the base game normally sets in its abolish-monarchy journal entry.
+	set_variable = china_abolished_monarchy
+	set_variable = china_warlord_abolished_monarchy
+}
+
+# ===========================================================================
+# Step 6: NEW RULER + FOUNDING BUFF
+# A scripted effect can take parameters: $NAME$ is replaced by whatever the
+# caller passes in, e.g.
+#   tmhg_new_dynasty_effect = { SURNAME = tmhg_name_li BUFF = tmhg_founding_tang }
+# so one block serves all 8 dynasties.
+# create_character fields copied from the base game's Hungary events.
+# No first_name given -> the game picks a random Han first name.
+# last_name is a localization key, so it shows 李 in Chinese and Li in English.
+# long_modifier_time = 3650 days (10 years), a base-game script value.
+# ===========================================================================
+tmhg_new_dynasty_effect = {
+	create_character = {
+		last_name = $SURNAME$
+		culture = cu:han
+		interest_group = ig_landowners
+		ideology = ideology_royalist
+		age = default
+		ruler = yes
+	}
+	add_modifier = {
+		name = $BUFF$
+		days = long_modifier_time
+	}
+}
+
+# Shun was a peasant uprising, so its founder leads the Rural Folk as a land reformer.
+tmhg_new_shun_effect = {
+	create_character = {
+		last_name = tmhg_name_li
+		culture = cu:han
+		interest_group = ig_rural_folk
+		ideology = ideology_land_reformer
+		age = default
+		ruler = yes
+	}
+	add_modifier = {
+		name = tmhg_founding_shun
+		days = long_modifier_time
+	}
+}
+
+# Republic: a president from the Intelligentsia with a republican ideology.
+tmhg_new_roc_effect = {
+	create_character = {
+		culture = cu:han
+		interest_group = ig_intelligentsia
+		ideology = ideology_republican_leader
+		age = default
+		ruler = yes
+	}
+	add_modifier = {
+		name = tmhg_founding_roc
+		days = long_modifier_time
+	}
+}
+
+# Han and Song: state-managed trade (汉 盐铁官营/均输平准, 宋 市舶司), so mercantilism
+# replaces the Qing canton system. Called after tmhg_dynasty_laws_effect.
+tmhg_mercantile_trade_effect = {
+	activate_law = law_type:law_mercantilism   # 重商主义
+}
+
+# Each dynasty's signature laws, on top of the shared bucket. It reads the
+# tmhg_dynasty_* variable that the event option sets just before calling the laws.
+tmhg_unique_laws_effect = {
+	if = {
+		limit = { has_variable = tmhg_dynasty_qin }
+		activate_law = law_type:law_outlawed_dissent         # 异议非法: 焚书坑儒
+		activate_law = law_type:law_professional_army        # 职业军队: 军功爵
+		activate_law = law_type:law_per_capita_based_taxation # 人均税制: 按户口征赋
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_han }
+		activate_law = law_type:law_private_schools          # 私立学校: 太学与私学
+		activate_law = law_type:law_professional_army        # 职业军队: 北击匈奴
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_jin }
+		activate_law = law_type:law_oligarchy                # 寡头制: 门阀士族、九品中正
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_sui }
+		activate_law = law_type:law_national_militia         # 国家民兵: 府兵制
+		activate_law = law_type:law_per_capita_based_taxation # 人均税制: 租庸调
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_tang }
+		activate_law = law_type:law_professional_army        # 职业军队: 天可汗
+		activate_law = law_type:law_per_capita_based_taxation # 人均税制: 租庸调
+		activate_law = law_type:law_migration_controls       # 移民控制: 胡商云集
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_song }
+		activate_law = law_type:law_national_militia         # 国家民兵: 厢军乡兵
+		activate_law = law_type:law_consumption_based_taxation # 消费税制: 商税
+		activate_law = law_type:law_private_schools          # 私立学校: 书院
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_ming }
+		activate_law = law_type:law_secret_police            # 秘密警察: 锦衣卫、东厂
+		activate_law = law_type:law_national_militia         # 国家民兵: 卫所制
+	}
+	else_if = {
+		limit = { has_variable = tmhg_dynasty_shun }
+		activate_law = law_type:law_peasant_proprietorship   # 农民产权: 均田免粮 (replaces tenant farmers)
+		activate_law = law_type:law_mass_conscription        # 大规模征兵: 农民军
+	}
+}

@@ -1,0 +1,12 @@
+﻿# TianMingHeGui (天命何归) mod - Step 7b: map colors for the restored dynasties.
+# Named colors are additive: every file's "colors = { }" block is merged,
+# so we can add new keys without touching base files. rgb values are 0-1.
+colors = {
+	tmhg_qin_black      = rgb { 0.13 0.13 0.15 }   # 秦 水德 - 玄黑
+	tmhg_jin_silver     = rgb { 0.70 0.72 0.76 }   # 晋 金德 - 银白
+	tmhg_sui_vermilion  = rgb { 0.93 0.42 0.16 }   # 隋 火德 - 朱橙 (kept apart from Han red)
+	tmhg_tang_purple    = rgb { 0.45 0.18 0.55 }   # 唐 - 紫 (gold/土德 would clash with Ming)
+	tmhg_song_blue      = rgb { 0.10 0.20 0.50 }   # 宋 - 深蓝
+	tmhg_ming_ochre     = rgb { 0.80 0.68 0.25 }   # 明 - 土黄 (EU4-style)
+	tmhg_shun_lightblue = rgb { 0.45 0.70 0.90 }   # 顺 - 浅蓝
+}

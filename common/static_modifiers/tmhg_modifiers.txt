@@ -1,0 +1,82 @@
+﻿# TianMingHeGui (天命何归) mod - Step 6: founding buffs.
+#
+# A modifier is a named bundle of stat changes. Defining it here does nothing by
+# itself; an effect applies it with  add_modifier = { name = X days = N }
+# and it shows in the country's modifier list with a countdown.
+# Every stat key below is one the base game already uses (game/common/static_modifiers).
+# Numbers are first-guess balance - tune freely.
+# Country modifiers may contain state_* keys; they then apply to all your states.
+
+# 秦 - Legalist order
+tmhg_founding_qin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.15
+	unit_army_offense_mult = 0.10
+	state_tax_collection_mult = 0.10
+	interest_group_ig_intelligentsia_approval_add = -2   # 焚书坑儒
+}
+
+# 汉 - Majesty of Han
+tmhg_founding_han = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 10
+	unit_army_offense_mult = 0.10
+	country_prestige_mult = 0.15
+}
+
+# 晋 - Rule of the great clans (the weak dynasty)
+tmhg_founding_jin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_landowners_approval_add = 3
+	country_legitimacy_base_add = -5
+}
+
+# 隋 - Great works
+tmhg_founding_sui = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_construction_mult = 0.20
+	state_infrastructure_mult = 0.15
+	interest_group_ig_rural_folk_approval_add = -2       # corvée labor
+}
+
+# 唐 - All nations pay homage
+tmhg_founding_tang = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 0.25
+	country_prestige_mult = 0.20
+	state_radicalism_increases_violent_hostility_mult = -0.2
+	state_radicalism_increases_cultural_erasure_mult = -0.2
+	state_radicalism_increases_open_prejudice_mult = -0.2
+}
+
+# 宋 - Golden age of letters
+tmhg_founding_song = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_weekly_innovation_mult = 0.20
+	state_standard_of_living_add = 1
+	unit_army_offense_mult = -0.10
+}
+
+# 明 - Expel the barbarians
+tmhg_founding_ming = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 10
+	unit_army_defense_mult = 0.10
+	interest_group_ig_armed_forces_approval_add = 3
+}
+
+# 顺 - Equal fields, no taxes
+tmhg_founding_shun = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_rural_folk_approval_add = 3
+	state_standard_of_living_add = 1
+	interest_group_ig_landowners_approval_add = -3
+}
+
+# 民国 - New republican order
+tmhg_founding_roc = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_weekly_innovation_mult = 0.10
+	interest_group_ig_intelligentsia_approval_add = 3
+	country_legitimacy_base_add = 10
+}

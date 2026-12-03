@@ -1,0 +1,20 @@
+{
+  "name": "天命何归：开局建立明唐汉宋/中华民国 | China Reborn: Start as Ming, Tang, Han or the ROC",
+  "id": "tianminghegui",
+  "version": "0.1.2",
+  "supported_game_version": "1.15.*",
+  "short_description": "Start as Qing, the Republic of China, or restore Qin, Han, Jin, Sui, Tang, Song, Ming or Shun. 开局可选大清、中华民国，或复立秦汉晋隋唐宋明顺。",
+  "tags": [
+    "Alternative History",
+    "Cultures And Religions",
+    "Events",
+    "Gameplay",
+    "Historical",
+    "Map",
+    "New Nations"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

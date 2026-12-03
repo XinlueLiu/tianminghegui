@@ -1,0 +1,79 @@
+﻿# TianMingHeGui (天命何归) mod - dynasty flags.
+# A coat of arms (coa) = a background pattern + emblems layered on top.
+# pattern_solid.tga filled with color1 gives the plain background.
+# textured_emblem uses our own image from gfx/coat_of_arms/textured_emblems/
+# (768x512 DDS, the character is already colored in the image).
+# Colors are the same named colors as the map (common/named_colors/tmhg_colors.txt).
+
+tmhg_CHI_qin = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_qin_black"
+	textured_emblem = {
+		texture = "te_tmhg_qin.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_han = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_china"
+	textured_emblem = {
+		texture = "te_tmhg_han.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_jin = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_jin_silver"
+	textured_emblem = {
+		texture = "te_tmhg_jin.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_sui = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_sui_vermilion"
+	textured_emblem = {
+		texture = "te_tmhg_sui.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_tang = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_tang_purple"
+	textured_emblem = {
+		texture = "te_tmhg_tang.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_song = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_song_blue"
+	textured_emblem = {
+		texture = "te_tmhg_song.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_ming = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_ming_ochre"
+	textured_emblem = {
+		texture = "te_tmhg_ming.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+
+tmhg_CHI_shun = {
+	pattern = "pattern_solid.tga"
+	color1 = "tmhg_shun_lightblue"
+	textured_emblem = {
+		texture = "te_tmhg_shun.dds"
+		instance = { scale = { 1.0 1.0 } position = { 0.5 0.5 } }
+	}
+}
+

@@ -1,0 +1,30 @@
+﻿# TianMingHeGui (天命何归) mod - Step 3: fire the start popup automatically.
+#
+# on_game_started_after_lobby is a base-game hook (defined in
+# game/common/on_actions/00_code_on_actions.txt). The game runs it once per
+# campaign, right after everyone leaves the lobby, so we know who the players are.
+#
+# We do NOT copy or replace the base-game block. Instead we only add our own
+# on_action to its "on_actions" list. Lists like this get merged across files,
+# while blocks like "effect" do not, so this keeps the base game's own startup
+# code untouched.
+
+on_game_started_after_lobby = {
+	on_actions = {
+		tmhg_on_game_started
+	}
+}
+
+# Our own on_action. The name just needs to be unique, so we prefix it with tmhg_.
+tmhg_on_game_started = {
+	effect = {
+		# This hook has no root scope, so we point at China directly.
+		# "?=" means: only if China exists (it might not in a custom setup).
+		c:CHI ?= {
+			if = {
+				limit = { is_player = yes }   # humans only; AI Qing never sees it
+				trigger_event = { id = tmhg_start.1 popup = yes }
+			}
+		}
+	}
+}

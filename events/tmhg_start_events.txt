@@ -1,0 +1,157 @@
+﻿# TianMingHeGui (天命何归) mod - start-of-game choice for Qing China
+# Step 6: new ruler + 10-year founding buff (common/static_modifiers).
+# Step 5: options now change laws too.
+# Step 4: options now swap cultures (see common/scripted_effects).
+# Step 3: event .1 fires automatically at game start (see common/on_actions).
+# Two-stage choice. Event .1 picks the path; event .2 picks the Han dynasty.
+# Options still have no real effects yet (those come in Steps 4-6).
+
+namespace = tmhg_start    # every event id in this file must start with this
+
+# ---------------------------------------------------------------------------
+# Event 1: which path? Qing / Republic / Han restoration
+# ---------------------------------------------------------------------------
+tmhg_start.1 = {
+	type = country_event        # fires for one country (whoever ROOT is)
+	placement = ROOT            # where the camera points: the country itself
+
+	# These are localization KEYS, not text. The text lives in the .yml files.
+	title = tmhg_start.1.t
+	desc = tmhg_start.1.d
+	flavor = tmhg_start.1.f
+
+	event_image = {
+		video = "asia_union_leader"   # an existing base-game event video
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		# Fired by common/on_actions/tmhg_on_actions.txt at game start.
+		# Safety check: only China can get this event.
+		exists = c:CHI
+		c:CHI ?= THIS     # same check the base game uses for China-only content
+		is_player = yes   # second guard: an AI-run China never gets this popup
+	}
+
+	# Option A: keep the Great Qing. Nothing changes.
+	option = {
+		name = tmhg_start.1.a
+		default_option = yes      # chosen automatically if the popup times out
+		ai_chance = { base = 100 }   # third guard: if an AI ever saw this, it stays Qing
+	}
+
+	# Option B: proclaim the Republic of China. Effects come in Steps 4-6.
+	option = {
+		name = tmhg_start.1.b
+		tmhg_leave_qing_effect = yes     # defined in common/scripted_effects
+		tmhg_roc_culture_effect = yes    # Han + Mongol + Uyghur + Tibetan
+		tmhg_roc_laws_effect = yes
+		tmhg_new_roc_effect = yes
+		set_variable = tmhg_roc
+		ai_chance = { base = 0 }
+	}
+
+	# Option C: Han restoration. Opens the second popup to choose the dynasty.
+	option = {
+		name = tmhg_start.1.c
+		trigger_event = { id = tmhg_start.2 popup = yes }   # chain to event 2
+		ai_chance = { base = 0 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Event 2: which Han dynasty to restore?
+# Each option will later set the dynasty name and a ruler with the
+# historical surname (Ying, Liu, Sima, Yang, Li, Zhao, Zhu, Li).
+# ---------------------------------------------------------------------------
+tmhg_start.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = tmhg_start.2.t
+	desc = tmhg_start.2.d
+	flavor = tmhg_start.2.f
+
+	event_image = {
+		video = "asia_farmers_market"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		# Only reached from tmhg_start.1 option C.
+	}
+
+	option = {   # Qin, house of Ying
+		name = tmhg_start.2.qin
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_qin   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_ying BUFF = tmhg_founding_qin }
+		default_option = yes
+	}
+	option = {   # Han, house of Liu
+		name = tmhg_start.2.han
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_han   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_mercantile_trade_effect = yes
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_liu BUFF = tmhg_founding_han }
+	}
+	option = {   # Jin, house of Sima
+		name = tmhg_start.2.jin
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_jin   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_sima BUFF = tmhg_founding_jin }
+	}
+	option = {   # Sui, house of Yang
+		name = tmhg_start.2.sui
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_sui   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_yang BUFF = tmhg_founding_sui }
+	}
+	option = {   # Tang, house of Li
+		name = tmhg_start.2.tang
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_tang   # remembered for names/rulers later
+		tmhg_tang_laws_effect = yes      # Tang exception: open citizenship
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_li BUFF = tmhg_founding_tang }
+	}
+	option = {   # Song, house of Zhao
+		name = tmhg_start.2.song
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_song   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_mercantile_trade_effect = yes
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_zhao BUFF = tmhg_founding_song }
+	}
+	option = {   # Ming, house of Zhu
+		name = tmhg_start.2.ming
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_ming   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_zhu BUFF = tmhg_founding_ming }
+	}
+	option = {   # Shun, house of Li
+		name = tmhg_start.2.shun
+		tmhg_leave_qing_effect = yes
+		tmhg_han_culture_effect = yes
+		set_variable = tmhg_dynasty_shun   # remembered for names/rulers later
+		tmhg_dynasty_laws_effect = yes
+		tmhg_new_shun_effect = yes
+	}
+}
