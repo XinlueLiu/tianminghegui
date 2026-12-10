@@ -28,3 +28,20 @@ tmhg_on_game_started = {
 		}
 	}
 }
+
+# Monthly guard: once China has left the Qing (tmhg_restored is set), no member of
+# the Aisin-Gioro house may live in the country. Anyone who comes back is exiled again.
+on_monthly_pulse_country = {
+	on_actions = {
+		tmhg_monthly_country
+	}
+}
+
+tmhg_monthly_country = {
+	trigger = {
+		has_variable = tmhg_restored
+	}
+	effect = {
+		tmhg_exile_qing_house_effect = yes
+	}
+}

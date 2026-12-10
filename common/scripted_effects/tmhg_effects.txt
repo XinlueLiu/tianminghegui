@@ -92,6 +92,10 @@ tmhg_tang_laws_effect = {
 # Republic of China: presidential republic with limited (census) voting.
 # Freedom of conscience is already Qing's law, so nothing to do there.
 tmhg_roc_laws_effect = {
+	# The switch to a republic happens on the next tick, and the base game then
+	# picks a new president (post_change_to_presidential_elective). This base-game
+	# flag tells it to keep the current ruler, which is the president we create.
+	set_variable = { name = keep_current_ruler_var days = 30 }
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_census_voting
 	activate_law = law_type:law_tenant_farmers
@@ -133,6 +137,16 @@ tmhg_new_dynasty_effect = {
 		age = default
 		ruler = yes
 	}
+	# Heir from the same house, so the next emperor is not an Aisin-Gioro
+	create_character = {
+		last_name = $SURNAME$
+		culture = cu:han
+		interest_group = ig_landowners
+		ideology = ideology_royalist
+		age = 18
+		heir = yes
+	}
+	tmhg_exile_qing_house_effect = yes
 	add_modifier = {
 		name = $BUFF$
 		days = long_modifier_time
@@ -149,6 +163,15 @@ tmhg_new_shun_effect = {
 		age = default
 		ruler = yes
 	}
+	create_character = {
+		last_name = tmhg_name_li
+		culture = cu:han
+		interest_group = ig_rural_folk
+		ideology = ideology_land_reformer
+		age = 18
+		heir = yes
+	}
+	tmhg_exile_qing_house_effect = yes
 	add_modifier = {
 		name = tmhg_founding_shun
 		days = long_modifier_time
@@ -164,6 +187,8 @@ tmhg_new_roc_effect = {
 		age = default
 		ruler = yes
 	}
+	heir ?= { disinherit_character = yes }   # a republic has no heir
+	tmhg_exile_qing_house_effect = yes
 	add_modifier = {
 		name = tmhg_founding_roc
 		days = long_modifier_time
@@ -220,5 +245,23 @@ tmhg_unique_laws_effect = {
 		limit = { has_variable = tmhg_dynasty_shun }
 		activate_law = law_type:law_peasant_proprietorship   # 农民产权: 均田免粮 (replaces tenant farmers)
 		activate_law = law_type:law_mass_conscription        # 大规模征兵: 农民军
+	}
+}
+
+# The Qing imperial house (爱新觉罗) goes into exile after any restoration or the ROC.
+# Runs AFTER the new ruler and heir exist, so Daoguang is no longer ruler and Yizhu no longer heir.
+tmhg_exile_qing_house_effect = {
+	every_scope_character = {
+		limit = {
+			OR = {
+				has_template = chi_daoguang_template
+				has_template = chi_xianfeng_template
+				has_template = chi_gong_character_template
+				has_template = CHI_qiying_aisin_gioro
+				has_template = CHI_yijing_aisin_gioro
+				has_template = CHI_yishan_aisin_gioro
+			}
+		}
+		exile_character = yes
 	}
 }
