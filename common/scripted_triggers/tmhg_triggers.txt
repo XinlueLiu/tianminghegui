@@ -1,0 +1,14 @@
+﻿# TianMingHeGui (天命何归) mod - scripted triggers (v0.1.5).
+# A scripted trigger is a named, reusable condition, like a scripted effect but for checks.
+
+tmhg_can_integrate_tibet = {
+	exists = c:TIB
+}
+
+tmhg_can_integrate_sakhalin = {
+	OR = {
+		exists = c:SKH
+		exists = c:AIN
+		exists = c:ULT
+	}
+}

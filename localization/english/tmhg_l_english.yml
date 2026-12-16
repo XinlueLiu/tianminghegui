@@ -67,3 +67,12 @@
  tmhg_dyn_c_shun_adj: "Shun"
  tmhg_dyn_c_roc: "Republic of China"
  tmhg_dyn_c_roc_adj: "Chinese"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "Securing the Frontiers"
+ tmhg_start.3.d: "The new court turns its eyes to the edges of the realm. Tibet has long been a vassal of Beijing, and the native peoples of Sakhalin live under a claim never enforced. Shall these lands be brought fully under the throne's administration?"
+ tmhg_start.3.f: "All under Heaven is the sovereign's land."
+ tmhg_start.3.a: "Integrate both Tibet and Sakhalin."
+ tmhg_start.3.b: "Integrate Tibet only."
+ tmhg_start.3.c: "Integrate Sakhalin only."
+ tmhg_start.3.e: "Leave the frontiers as they are."

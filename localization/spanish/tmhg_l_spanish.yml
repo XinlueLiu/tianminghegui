@@ -60,3 +60,12 @@
  tmhg_dyn_c_shun_adj: "Shun"
  tmhg_dyn_c_roc: "República de China"
  tmhg_dyn_c_roc_adj: "Chino"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "Asegurar las fronteras"
+ tmhg_start.3.d: "La nueva corte vuelve la mirada a los confines del reino. El Tíbet es desde hace mucho vasallo de Pekín, y los pueblos nativos de Sajalín viven bajo una reclamación nunca ejercida. ¿Deben estas tierras quedar plenamente bajo la administración del trono?"
+ tmhg_start.3.f: "Todo lo que está bajo el Cielo es tierra del soberano."
+ tmhg_start.3.a: "Integrar el Tíbet y Sajalín."
+ tmhg_start.3.b: "Integrar solo el Tíbet."
+ tmhg_start.3.c: "Integrar solo Sajalín."
+ tmhg_start.3.e: "Dejar las fronteras como están."

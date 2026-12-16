@@ -60,3 +60,12 @@
  tmhg_dyn_c_shun_adj: "Shun"
  tmhg_dyn_c_roc: "République de Chine"
  tmhg_dyn_c_roc_adj: "Chinois"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "Consolider les marches"
+ tmhg_start.3.d: "La nouvelle cour tourne son regard vers les confins du royaume. Le Tibet est depuis longtemps vassal de Pékin, et les peuples autochtones de Sakhaline vivent sous une revendication jamais appliquée. Faut-il placer ces terres sous l'administration directe du trône ?"
+ tmhg_start.3.f: "Tout ce qui est sous le Ciel est la terre du souverain."
+ tmhg_start.3.a: "Intégrer le Tibet et Sakhaline."
+ tmhg_start.3.b: "Intégrer seulement le Tibet."
+ tmhg_start.3.c: "Intégrer seulement Sakhaline."
+ tmhg_start.3.e: "Laisser les marches en l'état."

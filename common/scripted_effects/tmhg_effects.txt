@@ -265,3 +265,29 @@ tmhg_exile_qing_house_effect = {
 		exile_character = yes
 	}
 }
+
+# v0.1.5: integrate the frontiers (event tmhg_start.3).
+# annex absorbs the whole country, so its states become regular Chinese states.
+tmhg_integrate_tibet_effect = {
+	if = {
+		limit = { exists = c:TIB }
+		annex = c:TIB
+	}
+}
+
+# Only the three native countries; Japan's Ezo and Russia's Alaska company keep their pieces.
+tmhg_integrate_sakhalin_effect = {
+	if = {
+		limit = { exists = c:SKH }
+		annex = c:SKH
+	}
+	if = {
+		limit = { exists = c:AIN }
+		annex = c:AIN
+	}
+	if = {
+		limit = { exists = c:ULT }
+		annex = c:ULT
+	}
+}
+

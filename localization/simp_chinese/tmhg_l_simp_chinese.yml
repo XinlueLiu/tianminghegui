@@ -66,3 +66,12 @@
  tmhg_dyn_c_shun_adj: "顺"
  tmhg_dyn_c_roc: "中华民国"
  tmhg_dyn_c_roc_adj: "民国"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "整合边疆"
+ tmhg_start.3.d: "新朝放眼四境。西藏久为北京藩属，库页岛诸部虽在版图之内，却从未真正设官治理。是否将这些土地正式纳入朝廷管辖？"
+ tmhg_start.3.f: "普天之下，莫非王土。"
+ tmhg_start.3.a: "西藏与库页岛一并整合。"
+ tmhg_start.3.b: "只整合西藏。"
+ tmhg_start.3.c: "只整合库页岛。"
+ tmhg_start.3.e: "边疆维持现状。"

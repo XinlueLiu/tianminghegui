@@ -60,3 +60,12 @@
  tmhg_dyn_c_shun_adj: "順"
  tmhg_dyn_c_roc: "中華民国"
  tmhg_dyn_c_roc_adj: "中華民国"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "辺境の統合"
+ tmhg_start.3.d: "新しい朝廷は国の辺縁に目を向ける。チベットは長く北京の藩属であり、樺太の先住民は名ばかりの版図の下に暮らしている。これらの地を正式に朝廷の統治下に置くべきか？"
+ tmhg_start.3.f: "普天の下、王土に非ざるは莫し。"
+ tmhg_start.3.a: "チベットと樺太をともに統合する。"
+ tmhg_start.3.b: "チベットのみ統合する。"
+ tmhg_start.3.c: "樺太のみ統合する。"
+ tmhg_start.3.e: "辺境は現状のままとする。"

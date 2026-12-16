@@ -60,3 +60,12 @@
  tmhg_dyn_c_shun_adj: "순"
  tmhg_dyn_c_roc: "중화민국"
  tmhg_dyn_c_roc_adj: "중화민국"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "변경 통합"
+ tmhg_start.3.d: "새 조정은 나라의 변방으로 눈을 돌립니다. 티베트는 오랫동안 베이징의 번속이었고, 사할린의 원주민들은 한 번도 실제로 행사되지 않은 영유권 아래 살고 있습니다. 이 땅들을 조정의 직접 통치 아래 둘까요?"
+ tmhg_start.3.f: "하늘 아래 왕의 땅이 아닌 곳이 없다."
+ tmhg_start.3.a: "티베트와 사할린을 모두 통합한다."
+ tmhg_start.3.b: "티베트만 통합한다."
+ tmhg_start.3.c: "사할린만 통합한다."
+ tmhg_start.3.e: "변경을 현상태로 둔다."
