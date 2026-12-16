@@ -24,7 +24,6 @@ tmhg_leave_qing_effect = {
 
 # ---------------------------------------------------------------------------
 # Han dynasties: Han is the ONLY primary culture.
-# (The Republic also calls this first, then adds more cultures below.)
 # Qing China starts with BOTH manchu and han as primary cultures
 # (see game/common/country_definitions/00_countries.txt), so we drop Manchu.
 # ---------------------------------------------------------------------------
@@ -37,15 +36,22 @@ tmhg_han_culture_effect = {
 }
 
 # ---------------------------------------------------------------------------
-# Republic of China only: 五族共和 without Manchu.
-# Han stays primary (via tmhg_han_culture_effect, which also removes
-# Manchu so the Boxer Rebellion can't fire), then Mongol, Hui and Tibetan
-# are added as primary cultures.
+# Republic of China only: 五族共和. Han, Manchu, Mongol, Hui and Tibetan are
+# ALL primary cultures. With Manchu primary the base 义和团运动 journal entry
+# could start, so the mod overrides it (common/journal_entries/00_boxer_rebellion.txt)
+# to never show for a restored China.
 # The base game has no Hui culture; historically 回 in 五族共和 referred to the
 # Muslim peoples of 回部 (Xinjiang), so we use the Uyghur culture (cu:uighur).
 # ---------------------------------------------------------------------------
 tmhg_roc_culture_effect = {
-	tmhg_han_culture_effect = yes     # scripted effects can call each other
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:han } }
+		add_primary_culture = cu:han
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:manchu } }
+		add_primary_culture = cu:manchu
+	}
 	if = {
 		limit = { NOT = { country_has_primary_culture = cu:mongol } }
 		add_primary_culture = cu:mongol
