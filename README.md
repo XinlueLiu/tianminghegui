@@ -6,7 +6,7 @@ A Victoria 3 mod (game version 1.15.x, mod version 0.1.6). If you play as China,
 
 一个《维多利亚3》模组（游戏版本 1.15.x，模组版本 0.1.6）。玩家扮演中国时，开局弹出事件，可选择保留大清、建立中华民国，或复立八个汉族王朝之一。
 
-- Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3849985398
+- **Steam Workshop 创意工坊:** [https://steamcommunity.com/sharedfiles/filedetails/?id=3849985398](https://steamcommunity.com/sharedfiles/filedetails/?id=3849985398)
 - Mod id: `tianminghegui`. Every key, file and variable uses the prefix `tmhg_`.
 
 ---
