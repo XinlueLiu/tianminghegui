@@ -24,7 +24,6 @@ tmhg_leave_qing_effect = {
 
 # ---------------------------------------------------------------------------
 # Han dynasties: Han is the ONLY primary culture.
-# (The Republic also calls this first, then adds more cultures below.)
 # Qing China starts with BOTH manchu and han as primary cultures
 # (see game/common/country_definitions/00_countries.txt), so we drop Manchu.
 # ---------------------------------------------------------------------------
@@ -37,15 +36,22 @@ tmhg_han_culture_effect = {
 }
 
 # ---------------------------------------------------------------------------
-# Republic of China only: 五族共和 without Manchu.
-# Han stays primary (via tmhg_han_culture_effect, which also removes
-# Manchu so the Boxer Rebellion can't fire), then Mongol, Hui and Tibetan
-# are added as primary cultures.
+# Republic of China only: 五族共和. Han, Manchu, Mongol, Hui and Tibetan are
+# ALL primary cultures. With Manchu primary the base 义和团运动 journal entry
+# could start, so the mod overrides it (common/journal_entries/00_boxer_rebellion.txt)
+# to never show for a restored China.
 # The base game has no Hui culture; historically 回 in 五族共和 referred to the
 # Muslim peoples of 回部 (Xinjiang), so we use the Uyghur culture (cu:uighur).
 # ---------------------------------------------------------------------------
 tmhg_roc_culture_effect = {
-	tmhg_han_culture_effect = yes     # scripted effects can call each other
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:han } }
+		add_primary_culture = cu:han
+	}
+	if = {
+		limit = { NOT = { country_has_primary_culture = cu:manchu } }
+		add_primary_culture = cu:manchu
+	}
 	if = {
 		limit = { NOT = { country_has_primary_culture = cu:mongol } }
 		add_primary_culture = cu:mongol
@@ -92,10 +98,14 @@ tmhg_tang_laws_effect = {
 # Republic of China: presidential republic with limited (census) voting.
 # Freedom of conscience is already Qing's law, so nothing to do there.
 tmhg_roc_laws_effect = {
+	# The switch to a republic happens on the next tick, and the base game then
+	# picks a new president (post_change_to_presidential_elective). This base-game
+	# flag tells it to keep the current ruler, which is the president we create.
+	set_variable = { name = keep_current_ruler_var days = 30 }
 	activate_law = law_type:law_presidential_republic
 	activate_law = law_type:law_census_voting
 	activate_law = law_type:law_tenant_farmers
-	activate_law = law_type:law_cultural_exclusion   # placeholder, revisit in Step 8
+	activate_law = law_type:law_multicultural        # 多元文化: 五族共和 (Manchu, Mongol, Uyghur, Tibetan accepted; Han stays the only primary, so no Boxer chain)
 	activate_law = law_type:law_interventionism      # 经济干预 (replaces traditionalism; needs serfdom gone, done above)
 	activate_law = law_type:law_protectionism        # 贸易保护 (canton system needs traditionalism, so trade must change too)
 	activate_law = law_type:law_national_guard       # 国民警卫队
@@ -133,6 +143,16 @@ tmhg_new_dynasty_effect = {
 		age = default
 		ruler = yes
 	}
+	# Heir from the same house, so the next emperor is not an Aisin-Gioro
+	create_character = {
+		last_name = $SURNAME$
+		culture = cu:han
+		interest_group = ig_landowners
+		ideology = ideology_royalist
+		age = 18
+		heir = yes
+	}
+	tmhg_exile_qing_house_effect = yes
 	add_modifier = {
 		name = $BUFF$
 		days = long_modifier_time
@@ -149,6 +169,15 @@ tmhg_new_shun_effect = {
 		age = default
 		ruler = yes
 	}
+	create_character = {
+		last_name = tmhg_name_li
+		culture = cu:han
+		interest_group = ig_rural_folk
+		ideology = ideology_land_reformer
+		age = 18
+		heir = yes
+	}
+	tmhg_exile_qing_house_effect = yes
 	add_modifier = {
 		name = tmhg_founding_shun
 		days = long_modifier_time
@@ -164,6 +193,8 @@ tmhg_new_roc_effect = {
 		age = default
 		ruler = yes
 	}
+	heir ?= { disinherit_character = yes }   # a republic has no heir
+	tmhg_exile_qing_house_effect = yes
 	add_modifier = {
 		name = tmhg_founding_roc
 		days = long_modifier_time
@@ -222,3 +253,47 @@ tmhg_unique_laws_effect = {
 		activate_law = law_type:law_mass_conscription        # 大规模征兵: 农民军
 	}
 }
+
+# The Qing imperial house (爱新觉罗) goes into exile after any restoration or the ROC.
+# Runs AFTER the new ruler and heir exist, so Daoguang is no longer ruler and Yizhu no longer heir.
+tmhg_exile_qing_house_effect = {
+	every_scope_character = {
+		limit = {
+			OR = {
+				has_template = chi_daoguang_template
+				has_template = chi_xianfeng_template
+				has_template = chi_gong_character_template
+				has_template = CHI_qiying_aisin_gioro
+				has_template = CHI_yijing_aisin_gioro
+				has_template = CHI_yishan_aisin_gioro
+			}
+		}
+		exile_character = yes
+	}
+}
+
+# v0.1.5: integrate the frontiers (event tmhg_start.3).
+# annex absorbs the whole country, so its states become regular Chinese states.
+tmhg_integrate_tibet_effect = {
+	if = {
+		limit = { exists = c:TIB }
+		annex = c:TIB
+	}
+}
+
+# Only the three native countries; Japan's Ezo and Russia's Alaska company keep their pieces.
+tmhg_integrate_sakhalin_effect = {
+	if = {
+		limit = { exists = c:SKH }
+		annex = c:SKH
+	}
+	if = {
+		limit = { exists = c:AIN }
+		annex = c:AIN
+	}
+	if = {
+		limit = { exists = c:ULT }
+		annex = c:ULT
+	}
+}
+

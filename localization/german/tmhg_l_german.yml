@@ -60,3 +60,12 @@
  tmhg_dyn_c_shun_adj: "Shun"
  tmhg_dyn_c_roc: "Republik China"
  tmhg_dyn_c_roc_adj: "Chinesisch"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "Sicherung der Grenzlande"
+ tmhg_start.3.d: "Der neue Hof richtet seinen Blick auf die Ränder des Reiches. Tibet ist seit Langem ein Vasall Pekings, und die Ureinwohner Sachalins leben unter einem Anspruch, der nie durchgesetzt wurde. Sollen diese Länder vollständig der Verwaltung des Throns unterstellt werden?"
+ tmhg_start.3.f: "Alles unter dem Himmel ist Land des Herrschers."
+ tmhg_start.3.a: "Tibet und Sachalin eingliedern."
+ tmhg_start.3.b: "Nur Tibet eingliedern."
+ tmhg_start.3.c: "Nur Sachalin eingliedern."
+ tmhg_start.3.e: "Die Grenzlande bleiben, wie sie sind."

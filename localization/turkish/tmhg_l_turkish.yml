@@ -60,3 +60,12 @@
  tmhg_dyn_c_shun_adj: "Shun"
  tmhg_dyn_c_roc: "Çin Cumhuriyeti"
  tmhg_dyn_c_roc_adj: "Çin"
+
+ # v0.1.5: integrate the frontiers (tmhg_start.3)
+ tmhg_start.3.t: "Sınır Bölgelerini Güvenceye Almak"
+ tmhg_start.3.d: "Yeni saray gözlerini ülkenin uçlarına çeviriyor. Tibet uzun zamandır Pekin'in vasalı, Sahalin'in yerli halkları ise hiç uygulanmamış bir hak iddiası altında yaşıyor. Bu topraklar tamamen tahtın yönetimine alınsın mı?"
+ tmhg_start.3.f: "Göğün altındaki her yer hükümdarın toprağıdır."
+ tmhg_start.3.a: "Hem Tibet'i hem Sahalin'i bütünleştir."
+ tmhg_start.3.b: "Yalnızca Tibet'i bütünleştir."
+ tmhg_start.3.c: "Yalnızca Sahalin'i bütünleştir."
+ tmhg_start.3.e: "Sınır bölgelerini olduğu gibi bırak."

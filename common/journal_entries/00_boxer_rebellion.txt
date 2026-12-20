@@ -1,0 +1,75 @@
+﻿# Override of the base game's common/journal_entries/00_boxer_rebellion.txt (v1.15.3).
+# Same file name, so this copy replaces the base one. The only change: a China that
+# left the Qing at game start (tmhg_restored) never gets 义和团运动. The Qing is unchanged.
+# Re-copy this file if a game patch changes the base one.
+
+je_boxer_rebellion = {
+    icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+    group = je_group_qing
+
+    activation_description = {
+        always = yes
+    }
+
+    is_shown_in_lobby = {
+        c:CHI ?= THIS
+    }
+
+    is_shown_when_inactive = {
+        NOT = { has_variable = tmhg_restored }   # tmhg: not for a restored China
+        exists = c:CHI
+        c:CHI ?= THIS
+        has_technology_researched = nationalism
+        country_has_primary_culture = cu:manchu
+    }
+    possible = {
+        NOT = { has_variable = tmhg_restored }   # tmhg: not for a restored China
+        has_technology_researched = pan-nationalism
+        radical_fraction = {
+            value >= 0.10
+            culture = cu:han
+        }
+        custom_tooltip = {
+            text = qing_does_not_own_all_han_states_tt
+            any_state_in_han_homelands = {
+                NOT = { owner = ROOT }
+            }
+        }
+    }
+    immediate = {
+        trigger_event = { id = boxer_rebellion_events.1 } # The Yihetuan Movement
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = {
+            custom_tooltip = {
+                text = qing_owns_all_han_states_tt
+                NOT = {
+                    any_state_in_han_homelands = {
+                        NOT = { owner = ROOT }
+                    }
+                }
+            }
+        }
+        effect = {
+            trigger_event = { id = boxer_rebellion_events.2 } # The Mandate of Heaven
+        }
+    }
+    outcome = {
+        header = JOURNAL_ENTRY_TIMEOUT
+        effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+        flags = { timeout }
+        conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+        effect = {
+            trigger_event = { id = boxer_rebellion_events.3 } # The Qing and the Han
+        }
+    }
+    timeout = 1825
+    weight = 1000
+    	
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

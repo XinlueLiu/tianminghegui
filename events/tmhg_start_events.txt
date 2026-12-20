@@ -41,17 +41,19 @@ tmhg_start.1 = {
 		name = tmhg_start.1.a
 		default_option = yes      # chosen automatically if the popup times out
 		ai_chance = { base = 100 }   # third guard: if an AI ever saw this, it stays Qing
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 
 	# Option B: proclaim the Republic of China. Effects come in Steps 4-6.
 	option = {
 		name = tmhg_start.1.b
 		tmhg_leave_qing_effect = yes     # defined in common/scripted_effects
-		tmhg_roc_culture_effect = yes    # Han + Mongol + Uyghur + Tibetan
+		tmhg_roc_culture_effect = yes    # 五族共和: Han + Manchu + Mongol + Uyghur + Tibetan
 		tmhg_roc_laws_effect = yes
 		tmhg_new_roc_effect = yes
 		set_variable = tmhg_roc
 		ai_chance = { base = 0 }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 
 	# Option C: Han restoration. Opens the second popup to choose the dynasty.
@@ -95,6 +97,7 @@ tmhg_start.2 = {
 		tmhg_dynasty_laws_effect = yes
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_ying BUFF = tmhg_founding_qin }
 		default_option = yes
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Han, house of Liu
 		name = tmhg_start.2.han
@@ -104,6 +107,7 @@ tmhg_start.2 = {
 		tmhg_dynasty_laws_effect = yes
 		tmhg_mercantile_trade_effect = yes
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_liu BUFF = tmhg_founding_han }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Jin, house of Sima
 		name = tmhg_start.2.jin
@@ -112,6 +116,7 @@ tmhg_start.2 = {
 		set_variable = tmhg_dynasty_jin   # remembered for names/rulers later
 		tmhg_dynasty_laws_effect = yes
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_sima BUFF = tmhg_founding_jin }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Sui, house of Yang
 		name = tmhg_start.2.sui
@@ -120,6 +125,7 @@ tmhg_start.2 = {
 		set_variable = tmhg_dynasty_sui   # remembered for names/rulers later
 		tmhg_dynasty_laws_effect = yes
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_yang BUFF = tmhg_founding_sui }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Tang, house of Li
 		name = tmhg_start.2.tang
@@ -128,6 +134,7 @@ tmhg_start.2 = {
 		set_variable = tmhg_dynasty_tang   # remembered for names/rulers later
 		tmhg_tang_laws_effect = yes      # Tang exception: open citizenship
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_li BUFF = tmhg_founding_tang }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Song, house of Zhao
 		name = tmhg_start.2.song
@@ -137,6 +144,7 @@ tmhg_start.2 = {
 		tmhg_dynasty_laws_effect = yes
 		tmhg_mercantile_trade_effect = yes
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_zhao BUFF = tmhg_founding_song }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Ming, house of Zhu
 		name = tmhg_start.2.ming
@@ -145,6 +153,7 @@ tmhg_start.2 = {
 		set_variable = tmhg_dynasty_ming   # remembered for names/rulers later
 		tmhg_dynasty_laws_effect = yes
 		tmhg_new_dynasty_effect = { SURNAME = tmhg_name_zhu BUFF = tmhg_founding_ming }
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
 	}
 	option = {   # Shun, house of Li
 		name = tmhg_start.2.shun
@@ -153,5 +162,58 @@ tmhg_start.2 = {
 		set_variable = tmhg_dynasty_shun   # remembered for names/rulers later
 		tmhg_dynasty_laws_effect = yes
 		tmhg_new_shun_effect = yes
+		trigger_event = { id = tmhg_start.3 popup = yes }   # then ask about the frontiers
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Event 3: integrate the frontiers? (v0.1.5)
+# Fired after every path choice, including staying Qing.
+# Tibet is a Qing vassal at start; Sakhalin is split between three native
+# countries (Evenki, Ainu, Ulta) plus small Japanese and Russian pieces,
+# which we leave alone.
+# ---------------------------------------------------------------------------
+tmhg_start.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = tmhg_start.3.t
+	desc = tmhg_start.3.d
+	flavor = tmhg_start.3.f
+
+	event_image = {
+		video = "asia_union_leader"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		# Only reached from tmhg_start.1 / tmhg_start.2.
+	}
+
+	option = {   # both
+		name = tmhg_start.3.a
+		trigger = {
+			tmhg_can_integrate_tibet = yes
+			tmhg_can_integrate_sakhalin = yes
+		}
+		tmhg_integrate_tibet_effect = yes
+		tmhg_integrate_sakhalin_effect = yes
+	}
+	option = {   # Tibet only
+		name = tmhg_start.3.b
+		trigger = { tmhg_can_integrate_tibet = yes }
+		tmhg_integrate_tibet_effect = yes
+	}
+	option = {   # Sakhalin only
+		name = tmhg_start.3.c
+		trigger = { tmhg_can_integrate_sakhalin = yes }
+		tmhg_integrate_sakhalin_effect = yes
+	}
+	option = {   # neither
+		name = tmhg_start.3.e
+		default_option = yes
 	}
 }
